@@ -132,6 +132,42 @@ Add to `.cursor/mcp.json` in your project root:
 }
 ```
 
+## Resources
+
+Resources provide static data that AI assistants can read for context without calling a tool.
+
+### Biography Server
+| URI | Description |
+|-----|-------------|
+| `pokemon://biography/list` | Complete list of all 809 Pokemon names |
+| `pokemon://biography/{name}` | Biography of a specific Pokemon (template) |
+
+### Statistics Server
+| URI | Description |
+|-----|-------------|
+| `pokemon://stats/types` | All 18 Pokemon types |
+| `pokemon://stats/generations` | Generations with Pokedex ranges and counts |
+| `pokemon://stats/type-chart` | Type effectiveness chart (weaknesses, resistances, immunities) |
+| `pokemon://stats/schema` | Dataset schema with all column definitions |
+
+## Prompts
+
+Prompts are pre-configured workflows that guide the AI through multi-step tasks.
+
+### Biography Server
+| Prompt | Description |
+|--------|-------------|
+| `pokemon-quiz` | Interactive quiz: guess the Pokemon from biography excerpt |
+| `pokemon-comparison` | Detailed comparison between two Pokemon |
+| `evolution-story` | Narrative story about a Pokemon's evolution journey |
+
+### Statistics Server
+| Prompt | Description |
+|--------|-------------|
+| `build-team` | Build a competitive team of 6 with balanced type coverage |
+| `type-matchup-analysis` | Analyze type matchups and coverage gaps for a team |
+| `counter-finder` | Find best counters for opponent Pokemon |
+
 ## Tools Reference
 
 ### Biography Server (4 tools)
