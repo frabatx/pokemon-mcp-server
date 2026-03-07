@@ -2,13 +2,19 @@
 
 import asyncio
 import sys
+from pathlib import Path
+
+# Add src/ to path for internal imports
+sys.path.insert(0, str(Path(__file__).parent / "src"))
 
 from mcp.server import Server
 from mcp.server.stdio import stdio_server
-from mcp.types import Tool, TextContent
+from mcp.types import Tool, TextContent, Resource, Prompt, GetPromptResult
 
-# Import del registry
+# Import dei registry
 from tools.register import get_all_tools, call_tool_from_registry, tool_registry
+from resources.register import get_all_resources, read_resource_from_registry
+from prompts.register import get_all_prompts, get_prompt_from_registry
 
 # Import dati
 from utils.load_data import STATISTICS_PATH, STATISTICS
@@ -17,21 +23,51 @@ from utils.load_data import STATISTICS_PATH, STATISTICS
 server = Server("pokemon-statistics-server")
 
 
+# ============================================================
+# TOOLS
+# ============================================================
+
 @server.list_tools()
 async def list_tools() -> list[Tool]:
-    """
-    Lista tool
-    """
     return get_all_tools()
 
 
 @server.call_tool()
 async def call_tool(name: str, arguments: dict) -> list[TextContent]:
-    """
-    Logica di chiamata ai tools
-    """
     return await call_tool_from_registry(name, arguments, STATISTICS)
 
+
+# ============================================================
+# RESOURCES
+# ============================================================
+
+@server.list_resources()
+async def list_resources() -> list[Resource]:
+    return get_all_resources()
+
+
+@server.read_resource()
+async def read_resource(uri: str) -> str:
+    return await read_resource_from_registry(uri, STATISTICS)
+
+
+# ============================================================
+# PROMPTS
+# ============================================================
+
+@server.list_prompts()
+async def list_prompts() -> list[Prompt]:
+    return get_all_prompts()
+
+
+@server.get_prompt()
+async def get_prompt(name: str, arguments: dict | None = None) -> GetPromptResult:
+    return await get_prompt_from_registry(name, arguments, STATISTICS)
+
+
+# ============================================================
+# MAIN
+# ============================================================
 
 async def async_main():
     """Avvio del server."""
