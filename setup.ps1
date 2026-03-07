@@ -67,7 +67,7 @@ Write-Host "pokemon.cypher exists ($([math]::Round($fileSize, 2)) KB)" -Foregrou
 # 4. START DOCKER COMPOSE
 Write-Host "`nStarting Neo4j..." -ForegroundColor Blue
 
-docker-compose up -d
+docker compose up -d
 
 if ($LASTEXITCODE -ne 0) {
     Write-Host "Failed to start Docker Compose" -ForegroundColor Red
@@ -122,7 +122,7 @@ if ($NODE_COUNT_RAW) {
 
 if ($NODE_COUNT -gt 0) {
     Write-Host "Graph already contains $NODE_COUNT nodes. Skipping import." -ForegroundColor Yellow
-    Write-Host "   To re-import, run: docker-compose down -v ; .\setup.ps1" -ForegroundColor Cyan
+    Write-Host "   To re-import, run: docker compose down -v ; .\setup.ps1" -ForegroundColor Cyan
 } else {
     # 7. IMPORT POKEMON GRAPH
     Write-Host "Database is empty. Starting import..." -ForegroundColor Blue
@@ -187,38 +187,11 @@ Write-Host "Setup Complete!" -ForegroundColor Green
 Write-Host "======================================" -ForegroundColor Cyan
 Write-Host ""
 Write-Host "Neo4j Browser: http://localhost:7474" -ForegroundColor White
-Write-Host ""
-Write-Host "Login Credentials:" -ForegroundColor White
 Write-Host "  Username: " -NoNewline; Write-Host "neo4j" -ForegroundColor Yellow
 Write-Host "  Password: " -NoNewline; Write-Host "$NEO4J_PASSWORD" -ForegroundColor Yellow
+Write-Host "  Graph:    " -NoNewline; Write-Host "$NODE_COUNT nodes" -ForegroundColor Cyan
 Write-Host ""
-Write-Host "Graph contains:" -ForegroundColor White
-Write-Host "   - $NODE_COUNT Pokemon" -ForegroundColor Cyan
-Write-Host "   - Evolution relationships" -ForegroundColor Cyan
-Write-Host ""
-Write-Host "Suggested Queries to Try:" -ForegroundColor White
-Write-Host ""
-Write-Host "  1. Count all Pokemon:" -ForegroundColor Cyan
-Write-Host "     MATCH (n:Pokemon) RETURN count(n)" -ForegroundColor Gray
-Write-Host ""
-Write-Host "  2. Visualize Charmander evolution:" -ForegroundColor Cyan
-Write-Host "     MATCH path = (p:Pokemon {name: 'Charmander'})-[:EVOLVES_TO*]->(e)" -ForegroundColor Gray
-Write-Host "     RETURN path" -ForegroundColor Gray
-Write-Host ""
-Write-Host "  3. See all Gen 1 starters:" -ForegroundColor Cyan
-Write-Host "     MATCH (p:Pokemon)" -ForegroundColor Gray
-Write-Host "     WHERE p.name IN ['Bulbasaur', 'Charmander', 'Squirtle']" -ForegroundColor Gray
-Write-Host "     OPTIONAL MATCH path = (p)-[:EVOLVES_TO*]->(e)" -ForegroundColor Gray
-Write-Host "     RETURN p, path, e" -ForegroundColor Gray
-Write-Host ""
-Write-Host "  4. Find longest evolution chains:" -ForegroundColor Cyan
-Write-Host "     MATCH path = (start:Pokemon)-[:EVOLVES_TO*]->(end:Pokemon)" -ForegroundColor Gray
-Write-Host '     WHERE NOT ()-[:EVOLVES_TO]->(start) AND NOT (end)-[:EVOLVES_TO]->()' -ForegroundColor Gray
-Write-Host "     RETURN start.name, end.name, length(path) as stages" -ForegroundColor Gray
-Write-Host "     ORDER BY stages DESC LIMIT 10" -ForegroundColor Gray
-Write-Host ""
-Write-Host "======================================" -ForegroundColor Cyan
-Write-Host "To stop: docker-compose down" -ForegroundColor White
-Write-Host "To reset: docker-compose down -v ; .\setup.ps1" -ForegroundColor White
+Write-Host "To stop:  docker compose down" -ForegroundColor White
+Write-Host "To reset: docker compose down -v ; .\setup.ps1" -ForegroundColor White
 Write-Host "======================================" -ForegroundColor Cyan
 Write-Host ""
