@@ -1,5 +1,5 @@
 [project]
-name = "biograpy-server"
+name = "biography-server"
 version = "0.1.0"
 description = "MCP server for Pokemon Biographies"
 readme = "README.md"
