@@ -1,7 +1,7 @@
 [project]
 name = "statistics-server"
 version = "0.1.0"
-description = "Add your description here"
+description = "MCP Server for Pokemon combat statistics and analysis"
 requires-python = ">=3.12"
 dependencies = [
     "black>=25.9.0",

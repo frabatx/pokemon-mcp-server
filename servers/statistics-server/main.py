@@ -2,6 +2,10 @@
 
 import asyncio
 import sys
+from pathlib import Path
+
+# Add src/ to path for internal imports
+sys.path.insert(0, str(Path(__file__).parent / "src"))
 
 from mcp.server import Server
 from mcp.server.stdio import stdio_server
