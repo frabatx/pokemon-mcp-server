@@ -1,0 +1,61 @@
+# Test Configuration for Pokemon MCP Servers
+# Set 'enabled: false' to skip a server or specific tests
+
+biography-server:
+  enabled: true
+  path: "../servers/biography-server"
+  tools:
+    - name: search_biography
+      args: {"name": "Pikachu"}
+    - name: search_biography_fulltext
+      args: {"query": "electric", "max_results": 2}
+    - name: get_random_biography
+      args: {}
+    - name: list_all_pokemon
+      args: {}
+  resources:
+    - uri: "pokemon://biography/list"
+    - uri: "pokemon://biography/pikachu"
+  prompts:
+    - name: pokemon-quiz
+      args: {"difficulty": "easy"}
+    - name: pokemon-comparison
+      args: {"pokemon1": "Pikachu", "pokemon2": "Charizard"}
+    - name: evolution-story
+      args: {"pokemon_name": "Charmander"}
+
+statistics-server:
+  enabled: true
+  path: "../servers/statistics-server"
+  tools:
+    - name: get_pokemon_stats
+      args: {"name": "Pikachu"}
+    - name: calculate_type_effectiveness
+      args: {"attacker_types": ["Fire"], "defender_types": ["Grass"]}
+    - name: get_resistances_and_weaknesses
+      args: {"pokemon_name": "Charizard"}
+    - name: compare_pokemon_head_to_head
+      args: {"pokemon1": "Pikachu", "pokemon2": "Raichu"}
+    - name: get_top_pokemon_by_stat
+      args: {"stat": "speed", "top_n": 3}
+  resources:
+    - uri: "pokemon://stats/types"
+    - uri: "pokemon://stats/generations"
+    - uri: "pokemon://stats/type-chart"
+    - uri: "pokemon://stats/schema"
+  prompts:
+    - name: build-team
+      args: {"strategy": "balanced", "generation": "1"}
+    - name: type-matchup-analysis
+      args: {"team": "Pikachu, Charizard, Blastoise"}
+    - name: counter-finder
+      args: {"opponent": "Mewtwo"}
+
+evolutions-server:
+  enabled: false  # Requires Neo4j running via Docker
+  path: "../servers/evolutions-server"
+  tools:
+    - name: get_pokemon_types
+      args: {"name": "Pikachu"}
+    - name: get_pokemon_evolutions
+      args: {"name": "Charmander"}
