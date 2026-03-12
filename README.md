@@ -36,11 +36,11 @@ npx @modelcontextprotocol/inspector uv run main.py
 
 ## Available Servers
 
-| Server | Tools | Resources | Prompts | Data Source |
-|--------|:-----:|:---------:|:-------:|-------------|
-| **Biography** | 4 | 2 | 3 | `biographies.json` (809 Pokemon) |
-| **Statistics** | 16 | 4 | 3 | `statistics.csv` (41 columns) |
-| **Evolutions** | 2 | — | — | Neo4j graph database |
+| Server | Tools | Resources | Data Source |
+|--------|:-----:|:---------:|-------------|
+| **Biography** | 4 | 2 | `biographies.json` (809 Pokemon) |
+| **Statistics** | 16 | 4 | `statistics.csv` (41 columns) |
+| **Evolutions** | 2 | — | Neo4j graph database |
 
 ## Project Structure
 
@@ -139,22 +139,9 @@ Resources provide static data that AI assistants can read for context.
 | Statistics | `pokemon://stats/type-chart` | Type effectiveness chart |
 | Statistics | `pokemon://stats/schema` | Dataset schema with column definitions |
 
-## Prompts
-
-Pre-configured workflows that guide the AI through multi-step tasks.
-
-| Server | Prompt | Description |
-|--------|--------|-------------|
-| Biography | `pokemon-quiz` | Interactive quiz: guess the Pokemon from biography |
-| Biography | `pokemon-comparison` | Detailed comparison between two Pokemon |
-| Biography | `evolution-story` | Narrative story about a Pokemon's evolution |
-| Statistics | `build-team` | Build a competitive team of 6 with balanced coverage |
-| Statistics | `type-matchup-analysis` | Analyze type matchups and coverage gaps |
-| Statistics | `counter-finder` | Find best counters for opponent Pokemon |
-
 ## Testing
 
-Integration tests use the MCP SDK client to connect to each server via stdio and verify tools, resources, and prompts.
+Integration tests use the MCP SDK client to connect to each server via stdio and verify tools and resources.
 
 ```bash
 cd tests/

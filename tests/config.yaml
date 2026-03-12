@@ -16,13 +16,6 @@ biography-server:
   resources:
     - uri: "pokemon://biography/list"
     - uri: "pokemon://biography/pikachu"
-  prompts:
-    - name: pokemon-quiz
-      args: {"difficulty": "easy"}
-    - name: pokemon-comparison
-      args: {"pokemon1": "Pikachu", "pokemon2": "Charizard"}
-    - name: evolution-story
-      args: {"pokemon_name": "Charmander"}
 
 statistics-server:
   enabled: true
@@ -43,13 +36,6 @@ statistics-server:
     - uri: "pokemon://stats/generations"
     - uri: "pokemon://stats/type-chart"
     - uri: "pokemon://stats/schema"
-  prompts:
-    - name: build-team
-      args: {"strategy": "balanced", "generation": "1"}
-    - name: type-matchup-analysis
-      args: {"team": "Pikachu, Charizard, Blastoise"}
-    - name: counter-finder
-      args: {"opponent": "Mewtwo"}
 
 evolutions-server:
   enabled: false  # Requires Neo4j running via Docker

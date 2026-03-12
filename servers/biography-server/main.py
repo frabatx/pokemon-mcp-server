@@ -9,12 +9,11 @@ sys.path.insert(0, str(Path(__file__).parent / "src"))
 
 from mcp.server import Server
 from mcp.server.stdio import stdio_server
-from mcp.types import Tool, TextContent, Resource, ResourceTemplate, Prompt, GetPromptResult
+from mcp.types import Tool, TextContent, Resource, ResourceTemplate
 
 # Import dei registry
 from tools.register import get_all_tools, call_tool_from_registry, tool_registry
 from resources.register import get_all_resources, get_all_resource_templates, read_resource_from_registry
-from prompts.register import get_all_prompts, get_prompt_from_registry
 
 # Import dati
 from utils.load_data import BIOGRAPHIES_PATH, BIOGRAPHIES
@@ -54,20 +53,6 @@ async def list_resource_templates() -> list[ResourceTemplate]:
 @server.read_resource()
 async def read_resource(uri: str) -> str:
     return await read_resource_from_registry(uri, BIOGRAPHIES)
-
-
-# ============================================================
-# PROMPTS
-# ============================================================
-
-@server.list_prompts()
-async def list_prompts() -> list[Prompt]:
-    return get_all_prompts()
-
-
-@server.get_prompt()
-async def get_prompt(name: str, arguments: dict | None = None) -> GetPromptResult:
-    return await get_prompt_from_registry(name, arguments, BIOGRAPHIES)
 
 
 # ============================================================
